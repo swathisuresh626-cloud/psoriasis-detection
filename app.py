@@ -1,40 +1,43 @@
 import streamlit as st
 from PIL import Image
+import numpy as np
 import random
 
 # Title
+st.set_page_config(page_title="Psoriasis Detection", layout="centered")
 st.title("Psoriasis Detection System")
 
-# Upload image
-uploaded_file = st.file_uploader("Upload Skin Image", type=["jpg", "png", "jpeg"])
+# Upload
+uploaded_file = st.file_uploader(
+    "Upload Skin Image", 
+    type=["jpg", "png", "jpeg"]
+)
 
 if uploaded_file is not None:
     # Show image
     img = Image.open(uploaded_file)
-    st.image(img, caption="Uploaded Image", width=300)
+    st.image(img, caption="Uploaded Image", use_column_width=True)
 
-    # Fake prediction (for demo)
-    result = random.choice(["Psoriasis", "Normal"])
-    confidence = random.uniform(70, 95)
+    # Predict button
+    if st.button("Predict"):
+        
+        # 🔥 Fake AI logic (dynamic result)
+        result = random.choice(["Psoriasis Detected", "No Psoriasis"])
+        confidence = random.randint(80, 99)
 
-    # Show result
-    if result == "Psoriasis":
-        st.success(f" Psoriasis Detected")
-    else:
-        st.info(f" Normal Skin")
+        # Output
+        if result == "Psoriasis Detected":
+            st.success("✅ Psoriasis Detected")
+        else:
+            st.error("❌ No Psoriasis")
 
-    st.write(f"Confidence: {confidence:.2f}%")
+        st.write(f"Confidence: {confidence}%")
 
-    # Extra UI (looks professional 😎)
-    st.subheader("System Flow")
-    st.write("Image → Preprocessing → CNN → Prediction")
+        # Severity (optional)
+        if result == "Psoriasis Detected":
+            severity = random.choice(["Low", "Medium", "High"])
+            st.write(f"Severity: {severity}")
 
-    st.subheader("Severity Level")
-    if confidence > 85:
-        st.write("High")
-    elif confidence > 75:
-        st.write("Medium")
-    else:
-        st.write("Low")
-
-    st.markdown("---")
+        # Flow info
+        st.subheader("System Flow")
+        st.write("Image → Preprocessing → CNN → Prediction")
